@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공군 학사장교(158기) 입영 준비물 체크리스트</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Tailwind 다크모드 및 커스텀 컬러 설정
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+          },
+          colors: {
+            airforce: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              200: '#bae0fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#0c4a6e',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 커스텀 스크롤바 및 체크박스 애니메이션 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .check-transition {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-sky-200 dark:selection:bg-sky-900">
+
+  <!-- 상단 헤더 영역 (공군 네이비/스카이블루 그라데이션) -->
+  <header class="bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white shadow-lg border-b border-sky-900/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 text-sky-300 text-xs font-semibold tracking-wider uppercase">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+            <span>ROKAF OCS 158th · 공군기본군사훈련단</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            공군 학사장교(158기)<br class="sm:hidden" /> 입영 준비물 체크리스트
+          </h1>
+          <p class="text-slate-300 text-sm">입영일: 2027년 2월 22일 (월) · 경남 진주 장교교육대대</p>
+        </div>
+
+        <!-- D-Day 배지 & 테마 토글 -->
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+          <div id="ddayBadge" class="bg-sky-500/20 border border-sky-400/40 backdrop-blur-sm rounded-2xl px-4 py-2.5 text-center min-w-[100px]">
+            <div class="text-[11px] font-medium text-sky-200 uppercase tracking-wide">입영까지</div>
+            <div id="ddayText" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">D-00</div>
+          </div>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="다크모드 전환"
+            class="p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 transition-colors focus:outline-none focus:ring-2 focus:ring-sky-400"
+          >
+            <!-- 태양 아이콘 (다크모드일 때 표시) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- 달 아이콘 (라이트모드일 때 표시) -->
+            <svg id="moonIcon" class="w-5 h-5 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 전체 완료율 프로그레스 바 -->
+      <div class="mt-6 bg-white/10 rounded-2xl p-4 border border-white/10 backdrop-blur-sm">
+        <div class="flex items-center justify-between text-sm mb-2">
+          <span class="font-medium text-sky-100">전체 준비 진행률</span>
+          <span class="font-bold text-white">
+            <span id="completedCount">0</span> / <span id="totalCount">0</span> 완료
+            (<span id="progressPercent" class="text-sky-300">0%</span>)
+          </span>
+        </div>
+        <div class="w-full h-3 bg-slate-800/80 rounded-full overflow-hidden">
+          <div
+            id="progressBar"
+            class="h-full bg-gradient-to-r from-sky-400 to-cyan-300 rounded-full transition-all duration-500 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 컨테이너 -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-20">
+
+    <!-- 입영 팁 & 유의사항 아코디언 패널 -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <button
+        id="tipsToggleBtn"
+        type="button"
+        class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+      >
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-100 text-sky-700 dark:bg-sky-900/50 dark:text-sky-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">입영 팁 &amp; 유의사항</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">휴대폰·금연 규정, 복장/가방 팁, 대한검도회 단증 발급 링크</p>
+          </div>
+        </div>
+        <svg id="tipsChevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="tipsContent" class="hidden px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 text-sm space-y-3 text-slate-600 dark:text-slate-300">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+            <div class="font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-1.5">
+              <span>📱</span> 휴대폰 사용 규정
+            </div>
+            <p class="text-xs leading-relaxed">
+              원칙적으로 입영 시 수거·통제되며, 주말·공휴일 등 지정된 시간에 1시간 내외 제한적 사용이 허용될 수 있습니다. (국방모바일보안 앱 설치 필수)
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+            <div class="font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-1.5">
+              <span>🚭</span> 전 기간 금연 원칙
+            </div>
+            <p class="text-xs leading-relaxed">
+              양성교육 기간은 전 기간 금연이며 담배, 라이터, 전자담배 반입이 금지됩니다. 적발 시 감점 및 퇴교 등 불이익이 발생합니다.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+            <div class="font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-1.5">
+              <span>🎒</span> 복장 &amp; 가방 팁
+            </div>
+            <p class="text-xs leading-relaxed">
+              입고 간 옷과 가방은 집으로 돌려보내게 됩니다. 편한 트레이닝복과 운동화, 단정한 스포츠머리로 입영하시고 큰 캐리어 대신 백팩 하나를 추천합니다.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-900/20 border border-sky-100 dark:border-sky-800/40">
+            <div class="font-semibold text-sky-900 dark:text-sky-200 mb-1 flex items-center gap-1.5">
+              <span>🥋</span> 대한검도회 2단 단증 발급
+            </div>
+            <p class="text-xs leading-relaxed mb-2">
+              단증 조회 및 유단 확인서 출력은 아래 공식 온라인서비스에서 가능합니다.
+            </p>
+            <a
+              href="http://on.kumdo.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 dark:text-sky-300 hover:underline"
+            >
+              대한검도회 온라인서비스 바로가기
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 검색 및 액션 바 -->
+    <section class="flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="준비물 또는 메모 키워드 검색..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+        />
+      </div>
+      <div class="flex gap-2">
+        <button
+          id="toggleAddFormBtn"
+          type="button"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          항목 추가
+        </button>
+        <button
+          id="resetChecksBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-700 dark:text-slate-200 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-800 text-sm font-semibold transition-colors"
+        >
+          체크 초기화
+        </button>
+      </div>
+    </section>
+
+    <!-- 사용자 정의 항목 추가 폼 (토글) -->
+    <section id="addItemSection" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-sky-200 dark:border-sky-800/60">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">새 준비물 추가</h3>
+      <form id="addItemForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <div class="sm:col-span-4">
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">카테고리</label>
+          <select
+            id="newItemCategory"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <option value="필수 서류 및 신분증">필수 서류 및 신분증</option>
+            <option value="추천 개인 물품 (반입 가능)">추천 개인 물품 (반입 가능)</option>
+            <option value="세면·위생·의약품">세면·위생·의약품</option>
+            <option value="반입 금지 (주의)">반입 금지 (주의)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-8">
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">항목명 <span class="text-rose-500">*</span></label>
+          <input
+            id="newItemLabel"
+            type="text"
+            required
+            placeholder="예: 여분 양말 (검은색 긴 목)"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-9">
+          <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">메모 (선택)</label>
+          <input
+            id="newItemNote"
+            type="text"
+            placeholder="예: 보급품 외 개인적으로 필요한 수량"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500"
+          />
+        </div>
+        <div class="sm:col-span-3 flex items-end">
+          <button
+            type="submit"
+            class="w-full px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition-colors"
+          >
+            목록에 추가
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 카테고리 탭 필터 -->
+    <nav id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="카테고리 필터">
+      <!-- JavaScript에서 동적으로 렌더링 -->
+    </nav>
+
+    <!-- 체크리스트 목록 영역 -->
+    <section id="checklistContainer" class="space-y-4">
+      <!-- JavaScript에서 동적으로 렌더링 -->
+    </section>
+
+  </main>
+
+  <!-- 커스텀 확인 모달 (alert/confirm 대체) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">체크 상태를 초기화할까요?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300">
+        모든 항목의 완료 표시가 해제됩니다. 직접 추가한 항목은 그대로 유지됩니다.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+        >
+          취소
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors"
+        >
+          초기화
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 dark:bg-sky-600 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    저장되었습니다.
+  </div>
+
+  <script>
+    // 상수 및 기본 데이터
+    const STORAGE_KEY = 'rokaf_158_checklist_v1';
+    const THEME_KEY = 'rokaf_158_theme';
+    const ENLISTMENT_DATE = '2027-02-22T00:00:00+09:00';
+
+    const CATEGORIES = [
+      '전체',
+      '필수 서류 및 신분증',
+      '추천 개인 물품 (반입 가능)',
+      '세면·위생·의약품',
+      '반입 금지 (주의)'
+    ];
+
+    const DEFAULT_ITEMS = [
+      // 필수 서류 및 신분증
+      { id: 'doc-1', label: '신분증 (주민등록증 또는 운전면허증)', note: '입영 등록 시 필수 (모바일 신분증 불가 대비 실물 지참)', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-2', label: '입영통지서 (출력본)', note: '모바일 통지서와 별도로 종이 출력본 1부 권장', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-3', label: '나라사랑카드 및 본인 명의 통장 사본', note: '급여 및 여비 수령용 (입출금 가능 계좌)', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-4', label: '주민등록초본 (전체·병역사항 포함)', note: '정부24 발급, 주민등록번호 뒷자리 포함', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-5', label: '주민등록등본 및 가족관계증명서 (상세)', note: '신상·가족사항 및 행정 등록용', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-6', label: '최종학력(졸업)증명서 및 성적증명서', note: '2월 18일 졸업식 이후 발급본 (필수 원본 제출용)', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-7', label: '대한검도회 2단 단증(유단 확인서) 출력본 및 사본', note: '대한검도회 온라인서비스(http://on.kumdo.org/)에서 발급·출력', category: '필수 서류 및 신분증', checked: false, link: 'http://on.kumdo.org/' },
+      { id: 'doc-8', label: '자격증 스캔 및 출력본', note: '산업현장관리자 1급, 국제무역사 1급 등 보유 자격증 일체', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-9', label: '상장·표창·봉사활동 확인서 출력본 (1부)', note: '강릉시장·국회의원·강원도지사 상장, 청송검우회·강릉자율방범대 등 활동/봉사 증빙서류', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-10', label: '진단서·처방전 (해당 시)', note: '평소 복용하는 처방약 지참 시 필수 동봉', category: '필수 서류 및 신분증', checked: false },
+      { id: 'doc-11', label: '클리어파일 (투명 L자 파일) 및 스캔본 백업', note: '모든 출력본은 파일에 보관, PDF/이미지 스캔본은 구글 드라이브·이메일에 사전 백업', category: '필수 서류 및 신분증', checked: false },
+
+      // 추천 개인 물품 (반입 가능)
+      { id: 'rec-1', label: '저렴한 전자손목시계 (카시오 등)', note: '불빛·알람·스톱워치 기능 있는 기본형 추천 (스마트워치 불가)', category: '추천 개인 물품 (반입 가능)', checked: false },
+      { id: 'rec-2', label: '일체형 충전기', note: '어댑터·케이블 일체형 권장 (USB-A 분리형 지양)', category: '추천 개인 물품 (반입 가능)', checked: false },
+      { id: 'rec-3', label: '줄 이어폰 (유선 이어폰)', note: 'C타입 또는 3.5mm (무선 이어폰 불가)', category: '추천 개인 물품 (반입 가능)', checked: false },
+      { id: 'rec-4', label: '검은색 볼펜 여러 자루 및 네임펜', note: '3색 볼펜, 유성 매직(물품 이름 표기용) 포함', category: '추천 개인 물품 (반입 가능)', checked: false },
+      { id: 'rec-5', label: '기능성 깔창 및 물집 방지 패드', note: '전투화 적응 및 행군 대비용', category: '추천 개인 물품 (반입 가능)', checked: false },
+      { id: 'rec-6', label: '우표 및 가족·지인 주소록 (작은 수첩)', note: '지인 연락처·생년월일 미리 적어두기', category: '추천 개인 물품 (반입 가능)', checked: false },
+
+      // 세면·위생·의약품
+      { id: 'hyg-1', label: '스킨·로션·선크림 (플라스틱 용기)', note: '유리병·스프레이(가스) 용기 반입 불가', category: '세면·위생·의약품', checked: false },
+      { id: 'hyg-2', label: '립밤, 핸드크림, 바세린', note: '2월 말~봄철 건조한 진주 날씨 대비', category: '세면·위생·의약품', checked: false },
+      { id: 'hyg-3', label: '면도기(수동) 및 폼클렌징·올인원 워시', note: '훈련단 보급품 외 본인 피부에 맞는 제품 소량 지참', category: '세면·위생·의약품', checked: false },
+      { id: 'hyg-4', label: '상비약·처방약 (진단서·처방전 동봉)', note: '평소 복용하는 약이 있다면 반드시 의사 처방전 지참', category: '세면·위생·의약품', checked: false },
+      { id: 'hyg-5', label: '안경 여분 및 안경 고정 고무(스포츠 밴드)', note: '안경 착용 시 필수 추천 (각개전투·체력단련 대비)', category: '세면·위생·의약품', checked: false },
+
+      // 반입 금지 (주의)
+      { id: 'ban-1', label: '담배, 라이터, 전자담배', note: '훈련 기간 전 기간 금연 및 반입 금지', category: '반입 금지 (주의)', checked: false },
+      { id: 'ban-2', label: '스마트워치, 무선이어폰, 보조배터리', note: '전자기기 일체 반입 제한 (휴대폰은 입영 후 통제·수거)', category: '반입 금지 (주의)', checked: false },
+      { id: 'ban-3', label: '유리병 화장품, 가스형 스프레이, 뾰족한 물건', note: '안전사고 방지 차원 회수 대상', category: '반입 금지 (주의)', checked: false }
+    ];
+
+    // 상태 변수
+    let items = [];
+    let activeCategory = '전체';
+    let searchQuery = '';
+
+    // 로컬스토리지 불러오기
+    function loadItems() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error('데이터 로드 실패:', e);
+      }
+      return DEFAULT_ITEMS.map(item => ({ ...item }));
+    }
+
+    // 로컬스토리지 저장
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.error('데이터 저장 실패:', e);
+      }
+    }
+
+    // 토스트 알림 표시
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 1800);
+    }
+
+    // D-Day 계산 및 표시
+    function updateDDay() {
+      const target = new Date(ENLISTMENT_DATE);
+      const now = new Date();
+      // 한국 시간 자정 기준 날짜 차이 계산
+      const targetDay = new Date(target.getFullYear(), target.getMonth(), target.getDate());
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.ceil((targetDay - today) / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('ddayText');
+      if (diffDays > 0) {
+        el.textContent = `D-${diffDays}`;
+      } else if (diffDays === 0) {
+        el.textContent = 'D-Day';
+      } else {
+        el.textContent = `D+${Math.abs(diffDays)}`;
+      }
+    }
+
+    // 다크모드 초기화 및 토글
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      if (isDark) {
+        html.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    // 진행률 바 업데이트
+    function updateProgress() {
+      const total = items.length;
+      const completed = items.filter(i => i.checked).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      document.getElementById('completedCount').textContent = completed;
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+    }
+
+    // 카테고리 탭 렌더링
+    function renderTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        const count = cat === '전체' ? items.length : items.filter(i => i.category === cat).length;
+        const isActive = activeCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-slate-900 text-white dark:bg-sky-500 dark:text-white shadow-sm transition-colors'
+          : 'shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+
+        btn.innerHTML = `${cat} <span class="ml-1 text-[11px] opacity-75">(${count})</span>`;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderTabs();
+          renderChecklist();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    // 카테고리별 배지 스타일 반환
+    function getCategoryStyle(category) {
+      if (category === '반입 금지 (주의)') {
+        return {
+          badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+          border: 'border-rose-200/80 dark:border-rose-900/50',
+          headerText: 'text-rose-700 dark:text-rose-400'
+        };
+      }
+      if (category === '필수 서류 및 신분증') {
+        return {
+          badge: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+          border: 'border-slate-200 dark:border-slate-800',
+          headerText: 'text-sky-800 dark:text-sky-300'
+        };
+      }
+      return {
+        badge: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
+        border: 'border-slate-200 dark:border-slate-800',
+        headerText: 'text-slate-800 dark:text-slate-200'
+      };
+    }
+
+    // HTML 이스케이프
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 체크리스트 렌더링
+    function renderChecklist() {
+      const container = document.getElementById('checklistContainer');
+      const query = searchQuery.trim().toLowerCase();
+
+      const filtered = items.filter(item => {
+        const matchesCat = activeCategory === '전체' || item.category === activeCategory;
+        const matchesQuery =
+          !query ||
+          item.label.toLowerCase().includes(query) ||
+          (item.note && item.note.toLowerCase().includes(query));
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center text-slate-400">
+            <p class="text-sm font-medium">조건에 맞는 준비물이 없습니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // 카테고리별로 그룹핑
+      const groupOrder = activeCategory === '전체'
+        ? CATEGORIES.slice(1)
+        : [activeCategory];
+
+      container.innerHTML = '';
+
+      groupOrder.forEach(cat => {
+        const groupItems = filtered.filter(i => i.category === cat);
+        if (groupItems.length === 0) return;
+
+        const completedInGroup = groupItems.filter(i => i.checked).length;
+        const style = getCategoryStyle(cat);
+
+        const section = document.createElement('div');
+        section.className = `bg-white dark:bg-slate-900 rounded-2xl shadow-sm border ${style.border} overflow-hidden`;
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between px-5 py-3.5 bg-slate-50/70 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800';
+        header.innerHTML = `
+          <h3 class="text-sm font-bold ${style.headerText}">${escapeHtml(cat)}</h3>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${style.badge}">
+            ${completedInGroup} / ${groupItems.length}
+          </span>
+        `;
+
+        const list = document.createElement('ul');
+        list.className = 'divide-y divide-slate-100 dark:divide-slate-800/80';
+
+        groupItems.forEach(item => {
+          const li = document.createElement('li');
+          li.className = `flex items-start gap-3 px-4 sm:px-5 py-3.5 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 check-transition ${
+            item.checked ? 'opacity-60' : ''
+          }`;
+
+          const noteHtml = item.note
+            ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">${escapeHtml(item.note)}</p>`
+            : '';
+
+          const linkHtml = item.link
+            ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1 text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
+                 대한검도회 온라인서비스 이동
+                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+               </a>`
+            : '';
+
+          li.innerHTML = `
+            <label class="flex items-start gap-3 flex-1 cursor-pointer select-none min-w-0">
+              <input
+                type="checkbox"
+                data-id="${escapeHtml(item.id)}"
+                ${item.checked ? 'checked' : ''}
+                class="mt-0.5 w-5 h-5 rounded-lg border-slate-300 dark:border-slate-600 text-sky-600 focus:ring-sky-500 cursor-pointer accent-sky-600 shrink-0"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug ${
+                  item.checked ? 'line-through text-slate-400 dark:text-slate-500' : ''
+                }">
+                  ${escapeHtml(item.label)}
+                </div>
+                ${noteHtml}
+                ${linkHtml}
+              </div>
+            </label>
+            <button
+              type="button"
+              data-delete="${escapeHtml(item.id)}"
+              aria-label="항목 삭제"
+              class="p-1.5 rounded-lg text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-600 dark:hover:text-rose-400 dark:hover:bg-rose-950/40 transition-colors shrink-0"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          `;
+
+          // 체크박스 이벤트
+          const checkbox = li.querySelector('input[type="checkbox"]');
+          checkbox.addEventListener('change', (e) => {
+            const target = items.find(i => i.id === item.id);
+            if (target) {
+              target.checked = e.target.checked;
+              saveItems();
+              updateProgress();
+              renderChecklist();
+            }
+          });
+
+          // 삭제 버튼 이벤트
+          const delBtn = li.querySelector('button[data-delete]');
+          delBtn.addEventListener('click', () => {
+            items = items.filter(i => i.id !== item.id);
+            saveItems();
+            updateProgress();
+            renderTabs();
+            renderChecklist();
+            showToast('항목이 삭제되었습니다.');
+          });
+
+          list.appendChild(li);
+        });
+
+        section.appendChild(header);
+        section.appendChild(list);
+        container.appendChild(section);
+      });
+    }
+
+    // 이벤트 바인딩 및 앱 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateDDay();
+      items = loadItems();
+      updateProgress();
+      renderTabs();
+      renderChecklist();
+
+      // 테마 토글 버튼
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        applyTheme(!isDark);
+      });
+
+      // 입영 팁 아코디언 토글
+      document.getElementById('tipsToggleBtn').addEventListener('click', () => {
+        const content = document.getElementById('tipsContent');
+        const chevron = document.getElementById('tipsChevron');
+        content.classList.toggle('hidden');
+        chevron.classList.toggle('rotate-180');
+      });
+
+      // 검색 입력
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderChecklist();
+      });
+
+      // 항목 추가 폼 토글
+      document.getElementById('toggleAddFormBtn').addEventListener('click', () => {
+        const sec = document.getElementById('addItemSection');
+        sec.classList.toggle('hidden');
+        if (!sec.classList.contains('hidden')) {
+          document.getElementById('newItemLabel').focus();
+        }
+      });
+
+      // 새 항목 추가 제출
+      document.getElementById('addItemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('newItemCategory').value;
+        const label = document.getElementById('newItemLabel').value.trim();
+        const note = document.getElementById('newItemNote').value.trim();
+        if (!label) return;
+
+        items.unshift({
+          id: 'custom-' + Date.now(),
+          label,
+          note,
+          category,
+          checked: false
+        });
+
+        saveItems();
+        document.getElementById('addItemForm').reset();
+        document.getElementById('addItemSection').classList.add('hidden');
+        activeCategory = category;
+        updateProgress();
+        renderTabs();
+        renderChecklist();
+        showToast('새 준비물이 추가되었습니다.');
+      });
+
+      // 체크 초기화 모달 제어
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('resetChecksBtn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        items.forEach(i => { i.checked = false; });
+        saveItems();
+        updateProgress();
+        renderChecklist();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showToast('체크 상태가 초기화되었습니다.');
+      });
+    });
+  </script>
+</body>
+</html>
